@@ -1,7 +1,11 @@
 """Sensor / audio signal analysis: RMS, crest factor, FFT peaks, THD, SNR.
 
-Spectral analysis uses a symmetric Hann window and a power-of-two FFT length
-so the browser engine (web/engine.js) can reproduce the numbers exactly.
+Spectral analysis uses a symmetric 4-term Blackman-Harris window (side lobes
+-92 dB) and a power-of-two FFT length so the browser engine (web/engine.js) can
+reproduce the numbers exactly. A Hann window was used before, but its leakage
+outside a few bins limited the measurable SNR / THD+N to about 43 dB, far below
+real audio levels; with Blackman-Harris and +-6 bins per line the floor is about
+89 dB for a non-coherent tone.
 """
 from __future__ import annotations
 
@@ -13,20 +17,20 @@ import numpy as np
 from .common import ToolInputError, make_chart, r
 
 KB_SIGNAL = "07_sensor_signal_analysis"
-BAND = 3            # bins on each side used to integrate a spectral line (Hann main lobe = ±2)
+BAND = 6            # bins on each side used to integrate a spectral line (BH4 main lobe = ±4)
+BH4 = (0.35875, 0.48829, 0.14128, 0.01168)
+SNR_RELIABLE_DB = 80.0   # above this the estimate approaches the window's leakage floor (~89 dB)
 MAX_FFT = 65536
 MAX_PLOT_POINTS = 1024
 
 
-def _hann(n: int) -> np.ndarray:
-    i = np.arange(n, dtype=float)
-    return 0.5 - 0.5 * np.cos(2.0 * np.pi * i / (n - 1))
+def _window(n: int) -> np.ndarray:
+    t = 2.0 * np.pi * np.arange(n, dtype=float) / (n - 1)
+    return BH4[0] - BH4[1] * np.cos(t) + BH4[2] * np.cos(2.0 * t) - BH4[3] * np.cos(3.0 * t)
 
 
-def _band_energy(power: np.ndarray, kc: int) -> float:
-    lo = max(1, kc - BAND)
-    hi = min(len(power) - 1, kc + BAND)
-    return float(power[lo:hi + 1].sum())
+def _band(kc: int, nyq_bin: int) -> List[int]:
+    return list(range(max(1, kc - BAND), min(nyq_bin, kc + BAND) + 1))
 
 
 def _refine(db: np.ndarray, k: int) -> float:
@@ -76,7 +80,7 @@ def analyze_signal(
 
     n_fft = 1 << int(math.floor(math.log2(min(x.size, MAX_FFT))))
     seg = ac[:n_fft]
-    win = _hann(n_fft)
+    win = _window(n_fft)
     spec = np.fft.rfft(seg * win)
     mag = np.abs(spec)
     power = mag * mag
@@ -89,27 +93,35 @@ def analyze_signal(
     k1 = int(np.argmax(amp[1:]) + 1)
     k1_ref = _refine(db, k1)
     f1 = k1_ref * df
-    e1 = _band_energy(power, k1)
+    used = set(_band(k1, nyq_bin))
+    e1 = float(sum(float(power[k]) for k in sorted(used)))
 
     harmonics = []
     e_harm = 0.0
-    used = set(range(max(1, k1 - BAND), min(nyq_bin, k1 + BAND) + 1))
     for h in range(2, n_harmonics + 1):
         kc = int(round(h * k1_ref))
         if kc + BAND > nyq_bin:
             break
         lo, hi = max(1, kc - 2), min(nyq_bin, kc + 2)
         kh = lo + int(np.argmax(amp[lo:hi + 1]))
-        eh = _band_energy(power, kh)
+        own = [k for k in _band(kh, nyq_bin) if k not in used]   # bins shared with a lower line stay there
+        eh = float(sum(float(power[k]) for k in own))
         e_harm += eh
-        used.update(range(max(1, kh - BAND), min(nyq_bin, kh + BAND) + 1))
+        used.update(own)
         harmonics.append({"order": h, "frequency_hz": r(kh * df, 2),
                           "level_dbc": r(10 * math.log10(max(eh, 1e-30) / e1), 2)})
 
-    e_total = float(power[1:].sum())
-    e_noise = max(e_total - sum(float(power[k]) for k in used), 1e-30)
+    # Noise: every bin that is not the fundamental, a harmonic or the DC/drift region
+    # (bins 1..BAND). Bins hidden under the spectral lines are filled with the average
+    # noise density, so the estimate covers the whole band from DC to fs/2.
+    dc_bins = [k for k in range(1, BAND + 1) if k not in used]
+    excluded = used.union(dc_bins)
+    rest = [k for k in range(1, nyq_bin + 1) if k not in excluded]
+    e_rest = float(sum(float(power[k]) for k in rest))
+    n_noise_band = nyq_bin - len(dc_bins)
+    e_noise = max(e_rest * n_noise_band / len(rest), 1e-30) if rest else 1e-30
     thd = math.sqrt(e_harm / e1) if e1 > 0 else None
-    thd_n = math.sqrt(max(e_total - e1, 0.0) / e1) if e1 > 0 else None
+    thd_n = math.sqrt((e_harm + e_noise) / e1) if e1 > 0 else None
     snr = 10 * math.log10(e1 / e_noise) if e1 > 0 else None
 
     peaks = []
@@ -139,13 +151,19 @@ def analyze_signal(
             notes.append(f"THD ≈ {thd*100:.2f}%，有可觀測的諧波成分。")
         else:
             notes.append(f"THD ≈ {thd*100:.3f}%，接近純音。")
+    if snr is not None and snr > SNR_RELIABLE_DB:
+        notes.append(f"SNR 超過約 {SNR_RELIABLE_DB:.0f} dB，已接近 FFT 視窗的洩漏底限（約 89 dB），實際值可能更高；"
+                     "高品質音訊的 SNR／THD+N 應以音訊分析儀確認。")
+    if k1 < 2 * BAND + 1:
+        notes.append("基頻在頻譜上距離 DC 太近（頻率解析度不足），諧波與基頻的能量可能重疊；"
+                     "建議增加取樣點數或提高訊號頻率。")
     if f1 > 0.45 * fs_hz:
         notes.append("主頻接近 Nyquist 頻率，請確認是否有混疊（aliasing）。")
 
     return {
         "tool": "analyze_signal",
-        "inputs": {"label": label, "n_samples": int(x.size), "fs_hz": r(fs_hz, 3),
-                   "n_fft": n_fft, "window": "hann", "n_harmonics": n_harmonics},
+        "inputs": {"label": label, "n_samples": int(x.size), "fs_hz": r(fs_hz, 2),
+                   "n_fft": n_fft, "window": "blackman-harris-4", "n_harmonics": n_harmonics},
         "results": {
             "dc_offset": float(f"{dc:.6g}"),
             "rms_ac": float(f"{rms:.6g}"),
@@ -162,8 +180,10 @@ def analyze_signal(
         },
         "interpretation": notes,
         "assumptions": [
-            "使用 Hann 窗（對稱型）與 2 的次方長度 FFT；每條譜線以 ±3 bins 積分能量。",
-            "THD = √(ΣP_harmonics / P_fundamental)；SNR 以扣除基頻與諧波後的剩餘能量估計。",
+            "使用 4 項 Blackman–Harris 窗（旁瓣 −92 dB）與 2 的次方長度 FFT；每條譜線以 ±6 bins 積分能量。",
+            "THD = √(ΣP_harmonics / P_fundamental)；雜訊為扣除基頻、諧波與 DC 附近 bins 後的剩餘能量，被譜線遮住的 bins 以平均雜訊密度補回。",
+            "THD+N = √((ΣP_harmonics + P_noise) / P_fundamental)；SNR = 10·log10(P_fundamental / P_noise)。",
+            "非整數週期訊號的量測底限約 89 dB；SNR 在 80 dB 以內誤差小於 1 dB。",
         ],
         "references": [KB_SIGNAL],
         "charts": [

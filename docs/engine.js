@@ -355,7 +355,7 @@
       }
       let worstIdx = 0; for (let i = 1; i < n; i++) if (failCount[i] > failCount[worstIdx]) worstIdx = i;
       let stdIdx = 0; for (let i = 1; i < n; i++) if (stdDev[i] > stdDev[stdIdx]) stdIdx = i;
-      batch = { n_units: names.length, n_pass: nPass, yield_pct: r(yieldPct, 1), max_std_db: r(stdDev[stdIdx], 3), max_std_freq_hz: r(freqs[stdIdx], 1), most_failed_freq_hz: failCount[worstIdx] > 0 ? r(freqs[worstIdx], 1) : null, sensitivity: sensStats, fail_count_per_freq: failCount };
+      batch = { n_units: names.length, n_pass: nPass, yield_pct: r(yieldPct, 1), max_std_db: r(stdDev[stdIdx], 3), max_std_freq_hz: r(freqs[stdIdx], 1), most_failed_freq_hz: failCount[worstIdx] >= 2 ? r(freqs[worstIdx], 1) : null, max_fails_at_one_freq: failCount[worstIdx], sensitivity: sensStats, fail_count_per_freq: failCount };
     }
     const upLine = new Array(n).fill(null); const loLine = new Array(n).fill(null);
     for (const [i, up, lo] of checked) { upLine[i] = up; loLine[i] = lo; }
@@ -370,7 +370,8 @@
     if (batch) {
       notes.push(`良率 ${yieldPct.toFixed(1)}%（${nPass}/${unitRows.length}）。`);
       if (batch.sensitivity && batch.sensitivity.cpk !== null) { const cpk = batch.sensitivity.cpk; const level = cpk >= 1.33 ? '製程能力充足' : cpk >= 1 ? '勉強可接受' : '製程能力不足'; notes.push(`靈敏度 Cpk ≈ ${cpk.toFixed(2)}（${level}；常見要求 ≥ 1.33）。`); }
-      if (batch.most_failed_freq_hz) notes.push(`最常超標的頻點約 ${batch.most_failed_freq_hz} Hz。`);
+      if (batch.most_failed_freq_hz) notes.push(`最常超標的頻點約 ${batch.most_failed_freq_hz} Hz（${batch.max_fails_at_one_freq} 顆在此超標）。`);
+      else if (batch.max_fails_at_one_freq === 1) notes.push('各頻點最多只有 1 顆超標，沒有共同的失效頻段；請看各顆的失效頻段與可能原因。');
     } else notes.push(unitRows[0].pass ? 'PASS' : 'FAIL');
     return {
       tool: 'fr_limit_check',
@@ -404,8 +405,9 @@
       }
     }
   }
-  const BAND = 3;
-  function bandEnergy(power, kc) { const lo = Math.max(1, kc - BAND); const hi = Math.min(power.length - 1, kc + BAND); let s = 0; for (let k = lo; k <= hi; k++) s += power[k]; return s; }
+  // 4-term Blackman-Harris window, +-6 bins per spectral line (see app/tools/signal.py)
+  const BAND = 6; const BH4 = [0.35875, 0.48829, 0.14128, 0.01168]; const SNR_RELIABLE_DB = 80;
+  function bandBins(kc, nyq) { const out = []; for (let k = Math.max(1, kc - BAND); k <= Math.min(nyq, kc + BAND); k++) out.push(k); return out; }
   function refine(db, k) { if (k <= 0 || k >= db.length - 1) return k; const a = db[k - 1]; const b = db[k]; const c = db[k + 1]; const den = a - 2 * b + c; return den === 0 ? k : k + (0.5 * (a - c)) / den; }
   const sig6 = (x) => Number(Number(x).toPrecision(6));
 
@@ -431,7 +433,7 @@
     const nFft = 1 << Math.floor(Math.log2(Math.min(x.length, 65536)));
     const re = new Float64Array(nFft); const im = new Float64Array(nFft);
     let wsum = 0;
-    for (let i = 0; i < nFft; i++) { const w = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (nFft - 1)); wsum += w; re[i] = ac[i] * w; }
+    for (let i = 0; i < nFft; i++) { const t = (2 * Math.PI * i) / (nFft - 1); const w = BH4[0] - BH4[1] * Math.cos(t) + BH4[2] * Math.cos(2 * t) - BH4[3] * Math.cos(3 * t); wsum += w; re[i] = ac[i] * w; }
     fftInPlace(re, im);
     const nb = nFft / 2 + 1;
     const mag = new Float64Array(nb); const power = new Float64Array(nb); const amp = new Float64Array(nb); const db = new Float64Array(nb);
@@ -440,23 +442,29 @@
     for (let k = 0; k < nb; k++) db[k] = 20 * Math.log10(Math.max(amp[k], 1e-15));
     const df = fs_hz / nFft; const nyq = nb - 1;
     let k1 = 1; for (let k = 2; k < nb; k++) if (amp[k] > amp[k1]) k1 = k;
-    const k1Ref = refine(db, k1); const f1 = k1Ref * df; const e1 = bandEnergy(power, k1);
+    const k1Ref = refine(db, k1); const f1 = k1Ref * df;
+    const used = new Set(bandBins(k1, nyq));
+    let e1 = 0; for (const k of [...used].sort((a, b) => a - b)) e1 += power[k];
     const harmonics = []; let eHarm = 0;
-    const used = new Set(); for (let k = Math.max(1, k1 - BAND); k <= Math.min(nyq, k1 + BAND); k++) used.add(k);
     for (let h = 2; h <= n_harmonics; h++) {
       const kc = pyRound(h * k1Ref);
       if (kc + BAND > nyq) break;
       const lo = Math.max(1, kc - 2); const hi = Math.min(nyq, kc + 2);
       let kh = lo; for (let k = lo + 1; k <= hi; k++) if (amp[k] > amp[kh]) kh = k;
-      const eh = bandEnergy(power, kh); eHarm += eh;
-      for (let k = Math.max(1, kh - BAND); k <= Math.min(nyq, kh + BAND); k++) used.add(k);
+      const own = bandBins(kh, nyq).filter((k) => !used.has(k));
+      let eh = 0; for (const k of own) eh += power[k];
+      eHarm += eh; for (const k of own) used.add(k);
       harmonics.push({ order: h, frequency_hz: r(kh * df, 2), level_dbc: r(10 * Math.log10(Math.max(eh, 1e-30) / e1), 2) });
     }
-    let eTotal = 0; for (let k = 1; k < nb; k++) eTotal += power[k];
-    let eUsed = 0; for (const k of used) eUsed += power[k];
-    const eNoise = Math.max(eTotal - eUsed, 1e-30);
+    // Noise = bins outside the lines and the DC/drift region, rescaled to cover the bins under the lines
+    const dcBins = []; for (let k = 1; k <= BAND; k++) if (!used.has(k)) dcBins.push(k);
+    const dcSet = new Set(dcBins);
+    let eRest = 0; let nRest = 0;
+    for (let k = 1; k <= nyq; k++) if (!used.has(k) && !dcSet.has(k)) { eRest += power[k]; nRest++; }
+    const nNoiseBand = nyq - dcBins.length;
+    const eNoise = nRest > 0 ? Math.max((eRest * nNoiseBand) / nRest, 1e-30) : 1e-30;
     const thd = e1 > 0 ? Math.sqrt(eHarm / e1) : null;
-    const thdN = e1 > 0 ? Math.sqrt(Math.max(eTotal - e1, 0) / e1) : null;
+    const thdN = e1 > 0 ? Math.sqrt((eHarm + eNoise) / e1) : null;
     const snr = e1 > 0 ? 10 * Math.log10(e1 / eNoise) : null;
     const peaks = [];
     for (let k = 1; k < nyq; k++) if (amp[k] > amp[k - 1] && amp[k] >= amp[k + 1]) peaks.push(k);
@@ -474,13 +482,15 @@
       else if (thd * 100 > 1) notes.push(`THD ≈ ${(thd * 100).toFixed(2)}%，有可觀測的諧波成分。`);
       else notes.push(`THD ≈ ${(thd * 100).toFixed(3)}%，接近純音。`);
     }
+    if (snr !== null && snr > SNR_RELIABLE_DB) notes.push(`SNR 超過約 ${SNR_RELIABLE_DB} dB，已接近 FFT 視窗的洩漏底限（約 89 dB），實際值可能更高；高品質音訊的 SNR／THD+N 應以音訊分析儀確認。`);
+    if (k1 < 2 * BAND + 1) notes.push('基頻在頻譜上距離 DC 太近（頻率解析度不足），諧波與基頻的能量可能重疊；建議增加取樣點數或提高訊號頻率。');
     if (f1 > 0.45 * fs_hz) notes.push('主頻接近 Nyquist 頻率，請確認是否有混疊（aliasing）。');
     return {
       tool: 'analyze_signal',
-      inputs: { label, n_samples: x.length, fs_hz: r(fs_hz, 3), n_fft: nFft, window: 'hann', n_harmonics },
+      inputs: { label, n_samples: x.length, fs_hz: r(fs_hz, 2), n_fft: nFft, window: 'blackman-harris-4', n_harmonics },
       results: { dc_offset: sig6(dc), rms_ac: sig6(rms), peak_ac: sig6(peak), crest_factor: r(crest, 3), frequency_resolution_hz: r(df, 4), fundamental_hz: r(f1, 2), fundamental_amplitude: sig6(amp[k1]), thd_pct: r(thd !== null ? thd * 100 : null, 4), thd_n_pct: r(thdN !== null ? thdN * 100 : null, 4), snr_db: r(snr, 2), harmonics, top_peaks: top },
       interpretation: notes,
-      assumptions: ['使用 Hann 窗（對稱型）與 2 的次方長度 FFT；每條譜線以 ±3 bins 積分能量。', 'THD = √(ΣP_harmonics / P_fundamental)；SNR 以扣除基頻與諧波後的剩餘能量估計。'],
+      assumptions: ['使用 4 項 Blackman–Harris 窗（旁瓣 −92 dB）與 2 的次方長度 FFT；每條譜線以 ±6 bins 積分能量。', 'THD = √(ΣP_harmonics / P_fundamental)；雜訊為扣除基頻、諧波與 DC 附近 bins 後的剩餘能量，被譜線遮住的 bins 以平均雜訊密度補回。', 'THD+N = √((ΣP_harmonics + P_noise) / P_fundamental)；SNR = 10·log10(P_fundamental / P_noise)。', '非整數週期訊號的量測底限約 89 dB；SNR 在 80 dB 以內誤差小於 1 dB。'],
       references: ['07_sensor_signal_analysis'],
       charts: [makeChart('頻譜（相對基頻 dB）', fx, [{ name: '頻譜', y: fy }], '頻率 (Hz)', 'dB re 基頻', false), makeChart(`時域波形（前 ${nWave} 點）`, tx, [{ name: label, y: Array.from(x.slice(0, nWave)) }], '時間 (ms)', '數值', false)],
     };

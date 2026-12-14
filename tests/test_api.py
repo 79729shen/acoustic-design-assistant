@@ -64,6 +64,7 @@ def test_measurement_endpoints(client, root):
     assert fr.json()["results"]["yield_pct"] == 85.0
     sig = client.post("/api/analyze/signal", json={"csv_text": (root / "samples" / "audio_1khz_thd.csv").read_text()})
     assert sig.json()["results"]["thd_pct"] == pytest.approx(1.05, abs=0.01)
+    assert sig.json()["results"]["snr_db"] == pytest.approx(77.0, abs=1.0)   # sample generated with SNR 77 dB
     up = client.post("/api/analyze/fr/upload", files={"file": ("u.csv", (root / "samples" / "fr_single_unit.csv").read_bytes())})
     assert up.json()["results"]["units"][0]["pass"] is False
     assert client.post("/api/analyze/fr", json={"csv_text": "a,b\nx,y"}).status_code == 422

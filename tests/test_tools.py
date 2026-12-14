@@ -93,6 +93,20 @@ def test_signal_thd_and_frequency():
     assert r["thd_pct"] == pytest.approx(100 * math.hypot(0.01, 0.005), rel=0.02)
     assert r["crest_factor"] == pytest.approx(math.sqrt(2), rel=0.02)
 
+    # Non-coherent tone with known noise: SNR / THD+N must not be limited by window leakage.
+    n = 8192
+    t = np.arange(n) / fs
+    rng = np.random.default_rng(0)
+    for noise_rms in (1e-2, 1e-3, 1e-4):
+        x = (np.sin(2 * np.pi * 997 * t) + 0.01 * np.sin(2 * np.pi * 1994 * t)
+             + rng.normal(0.0, noise_rms, n))
+        r = analyze_signal(x.tolist(), fs_hz=fs)["results"]
+        true_snr = 10 * math.log10(0.5 / noise_rms ** 2)
+        true_thd_n = 100 * math.sqrt(0.01 ** 2 / 2 + noise_rms ** 2) / math.sqrt(0.5)
+        assert r["snr_db"] == pytest.approx(true_snr, abs=1.0)
+        assert r["thd_n_pct"] == pytest.approx(true_thd_n, rel=0.05)
+        assert r["thd_pct"] == pytest.approx(1.0, rel=0.05)
+
 
 def test_signal_sample_rate_from_rounded_timestamps():
     t = np.round(np.arange(4096) / 48000, 8)

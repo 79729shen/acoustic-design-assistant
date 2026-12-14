@@ -134,7 +134,7 @@ python -m pytest -q          # 61 passed
 
 | 測試檔 | 驗證內容 |
 |---|---|
-| `test_tools.py` | 公式對照：B4 對齊 f3 = Fs、Qtc = 1 時峰值 +1.25 dB、亥姆霍茲與聲學集總參數等價、η_max 與最佳負載對照暴力搜尋、THD 已知值 |
+| `test_tools.py` | 公式對照：B4 對齊 f3 = Fs、Qtc = 1 時峰值 +1.25 dB、亥姆霍茲與聲學集總參數等價、η_max 與最佳負載對照暴力搜尋、THD／THD+N／SNR 已知值（含非整數週期與不同雜訊量） |
 | `test_rag.py` | 中文 bigram、同義詞加權、標題切片、DOCX（中文 Word 樣式 ID）/ PDF / Big5 解析、FAISS 與 NumPy 結果一致、上傳持久化、Embedding API 快取與失敗退回 |
 | `test_llm.py` | 以 mock 伺服器模擬 **OpenAI 串流 tool-call delta** 與 **Anthropic input_json_delta**、多步工具迴圈、token 統計、401 退回離線、結構化輸出重試與退回 |
 | `test_api.py` | 所有 API、SSE、CSV 上傳、文件上傳後可被檢索並引用 |
@@ -173,6 +173,7 @@ tests/               pytest（含 mock LLM 與 JS parity）
 - 示範知識庫規模小，且為原創整理筆記（非任何公司內部資料）；量測資料為固定亂數種子產生的合成資料（`scripts/make_samples.py`）。
 - 實際導入可加入：reranker（cross-encoder）、metadata 篩選與權限控管、向量資料庫（Qdrant / pgvector）、表格與圖片（多模態）解析、使用者回饋迴圈。
 - LLM 路徑以 mock 伺服器完整測試通訊協定；實際模型的回答品質需依所選模型另行評估。
+- 訊號分析以 FFT（4 項 Blackman–Harris 窗）估計 THD、THD+N 與 SNR，非整數週期訊號的量測底限約 89 dB；SNR 在 80 dB 以內誤差小於 1 dB，更高品質的音訊量測應使用音訊分析儀或同步取樣。
 
 ## 開發說明
 

@@ -220,7 +220,7 @@
           tooltip: { enabled: !many || true, callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtNum(ctx.parsed.y)}` } },
         },
         scales: {
-          x: { type: raw.log_x ? 'logarithmic' : 'linear', min: xmin, max: xmax, title: { display: true, text: raw.x_label }, ticks: raw.log_x ? { callback: niceLogTick, autoSkip: false, maxRotation: 0 } : { maxRotation: 0 } },
+          x: { type: raw.log_x ? 'logarithmic' : 'linear', min: (!raw.log_x && xmin >= 0 && xmin < 0.05 * xmax) ? 0 : xmin, max: xmax, title: { display: true, text: raw.x_label }, ticks: raw.log_x ? { callback: niceLogTick, autoSkip: false, maxRotation: 0 } : { maxRotation: 0, includeBounds: false } },
           y: { title: { display: true, text: raw.y_label } },
         },
       },
@@ -532,7 +532,7 @@
           <div class="messages" ref="msgs">
             <div v-if="!messages.length" class="empty">
               <div class="big">工程問題直接問，計算交給工具、出處交給知識庫</div>
-              <div style="margin-bottom:14px">{{ mode==='llm' ? '已連接 LLM：會自動檢索、呼叫物理計算工具並附上出處。' : '目前為離線模式：以規則判斷意圖、程式計算並擷取知識庫原文（設定 API 金鑰後可啟用 LLM）。' }}</div>
+              <div style="margin-bottom:14px">{{ mode==='llm' ? '已連接 LLM：會自動檢索、呼叫物理計算工具並附上出處。' : (isStatic ? '這是 GitHub Pages 線上展示版，不連接 LLM（靜態網頁無法安全保存 API 金鑰），改以規則判斷意圖、程式計算並擷取知識庫原文；在本機執行完整版並設定 API 金鑰或 Ollama 後，才由 LLM 回答。' : '目前為離線模式：以規則判斷意圖、程式計算並擷取知識庫原文（設定 API 金鑰後可啟用 LLM）。') }}</div>
               <div style="max-width:760px;margin:0 auto">
                 <button v-for="e in examples" :key="e" class="chip" @click="send(e)">{{ e }}</button>
               </div>
@@ -658,7 +658,7 @@
             <div class="kpi"><div class="label">良率</div><div class="value">{{ frResult.results.yield_pct }}<span class="unit">%</span></div></div>
             <div class="kpi" v-if="frBatch"><div class="label">樣品數 / 通過</div><div class="value">{{ frBatch.n_units }} / {{ frBatch.n_pass }}</div></div>
             <div class="kpi" v-if="frBatch && frBatch.sensitivity"><div class="label">靈敏度 Cpk</div><div class="value" :style="{color: frBatch.sensitivity.cpk < 1.33 ? 'var(--err)' : 'var(--ok)'}">{{ frBatch.sensitivity.cpk }}</div></div>
-            <div class="kpi" v-if="frBatch"><div class="label">最常超標頻點</div><div class="value">{{ frBatch.most_failed_freq_hz ?? '—' }}<span class="unit">Hz</span></div></div>
+            <div class="kpi" v-if="frBatch"><div class="label">最常超標頻點</div><div class="value" v-if="frBatch.most_failed_freq_hz">{{ frBatch.most_failed_freq_hz }}<span class="unit">Hz</span></div><div class="value" v-else>{{ frBatch.max_fails_at_one_freq ? '分散' : '—' }}</div></div>
           </div>
           <ul style="margin:0 0 8px;padding-left:20px"><li v-for="t in frResult.interpretation" :key="t">{{ t }}</li></ul>
           <div class="charts-2"><ChartBox v-for="(c, i) in frResult.charts" :key="i" :chart="c" tall /></div>
@@ -693,6 +693,7 @@
             <div class="kpi"><div class="label">取樣率 / FFT 點數</div><div class="value" style="font-size:17px">{{ sigResult.inputs.fs_hz }} Hz / {{ sigResult.inputs.n_fft }}</div></div>
             <div class="kpi"><div class="label">主頻</div><div class="value">{{ sigResult.results.fundamental_hz }}<span class="unit">Hz</span></div></div>
             <div class="kpi"><div class="label">THD</div><div class="value">{{ sigResult.results.thd_pct }}<span class="unit">%</span></div></div>
+            <div class="kpi"><div class="label">THD+N</div><div class="value">{{ sigResult.results.thd_n_pct }}<span class="unit">%</span></div></div>
             <div class="kpi"><div class="label">SNR</div><div class="value">{{ sigResult.results.snr_db }}<span class="unit">dB</span></div></div>
             <div class="kpi"><div class="label">峰值因數</div><div class="value">{{ sigResult.results.crest_factor }}</div></div>
             <div class="kpi"><div class="label">RMS（交流）</div><div class="value" style="font-size:17px">{{ sigResult.results.rms_ac }}</div></div>
@@ -719,7 +720,7 @@
           </div>
           <textarea v-model="reviewText" rows="14"></textarea>
           <div class="row" style="margin-top:8px">
-            <label class="small"><input type="checkbox" v-model="reviewUseLlm" :disabled="mode!=='llm'"> 使用 LLM 產生審查意見{{ mode!=='llm' ? '（需設定 API 金鑰）' : '' }}</label>
+            <label class="small"><input type="checkbox" v-model="reviewUseLlm" :disabled="mode!=='llm'"> 使用 LLM 產生審查意見{{ mode!=='llm' ? (isStatic ? '（線上展示版不提供，需在本機執行完整版）' : '（需設定 API 金鑰）') : '' }}</label>
             <span class="spacer"></span>
             <button class="btn" @click="runReview" :disabled="reviewBusy">{{ reviewBusy ? '審查中…' : '執行審查' }}</button>
           </div>

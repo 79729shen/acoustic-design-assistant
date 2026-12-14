@@ -201,7 +201,9 @@ def fr_limit_check(
             "yield_pct": r(yield_pct, 1),
             "max_std_db": r(max(std_dev), 3),
             "max_std_freq_hz": r(freqs[max(range(n), key=lambda i: (std_dev[i], -i))], 1),
-            "most_failed_freq_hz": r(freqs[worst_idx], 1) if fail_count[worst_idx] > 0 else None,
+            # only meaningful when several units fail at the same frequency
+            "most_failed_freq_hz": r(freqs[worst_idx], 1) if fail_count[worst_idx] >= 2 else None,
+            "max_fails_at_one_freq": fail_count[worst_idx],
             "sensitivity": sens_stats,
             "fail_count_per_freq": fail_count,
             "_mean": mean_dev,
@@ -242,7 +244,10 @@ def fr_limit_check(
             level = "製程能力充足" if cpk >= 1.33 else ("勉強可接受" if cpk >= 1.0 else "製程能力不足")
             notes.append(f"靈敏度 Cpk ≈ {cpk:.2f}（{level}；常見要求 ≥ 1.33）。")
         if batch["most_failed_freq_hz"]:
-            notes.append(f"最常超標的頻點約 {batch['most_failed_freq_hz']:g} Hz。")
+            notes.append(f"最常超標的頻點約 {batch['most_failed_freq_hz']:g} Hz"
+                         f"（{batch['max_fails_at_one_freq']} 顆在此超標）。")
+        elif batch["max_fails_at_one_freq"] == 1:
+            notes.append("各頻點最多只有 1 顆超標，沒有共同的失效頻段；請看各顆的失效頻段與可能原因。")
     else:
         notes.append("PASS" if unit_rows[0]["pass"] else "FAIL")
 
