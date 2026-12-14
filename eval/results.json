@@ -1,0 +1,340 @@
+{
+  "generated_at": "2026-12-14 11:56:53",
+  "experiments": [
+    {
+      "id": "A",
+      "name": "固定長度切片 + BM25",
+      "chunking": "fixed",
+      "mode": "bm25",
+      "synonyms": false,
+      "n_chunks": 51,
+      "dev": {
+        "n": 30,
+        "hit@1": 0.9333333333333333,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9666666666666667,
+        "section@1": null,
+        "section@3": null,
+        "ms_per_query": 0.08,
+        "misses": [
+          {
+            "id": "dev-02",
+            "q": "怎麼從阻抗曲線量測 T/S 參數？",
+            "rank": 2,
+            "top1": "04_acoustic_measurement / 字元 750–1049"
+          },
+          {
+            "id": "dev-21",
+            "q": "產線 limit mask 要怎麼訂？",
+            "rank": 2,
+            "top1": "08_tws_earbud_design / 字元 750–806"
+          }
+        ]
+      },
+      "test": {
+        "n": 20,
+        "hit@1": 0.95,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.975,
+        "section@1": null,
+        "section@3": null,
+        "ms_per_query": 0.06,
+        "misses": [
+          {
+            "id": "test-11",
+            "q": "這個系統的 RAG 是怎麼做檢索的？",
+            "rank": 2,
+            "top1": "01_closed_box / 字元 500–800"
+          }
+        ]
+      },
+      "hard": {
+        "n": 30,
+        "hit@1": 0.9666666666666667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9833333333333333,
+        "section@1": null,
+        "section@3": null,
+        "ms_per_query": 0.05,
+        "misses": [
+          {
+            "id": "hard-03",
+            "q": "why does my bass reflex speaker make chuffing noise at high volume",
+            "rank": 2,
+            "top1": "10_system_architecture / 字元 250–550"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "name": "標題感知切片 + BM25",
+      "chunking": "heading",
+      "mode": "bm25",
+      "synonyms": false,
+      "n_chunks": 63,
+      "dev": {
+        "n": 30,
+        "hit@1": 0.9666666666666667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9833333333333333,
+        "section@1": 0.7666666666666667,
+        "section@3": 0.9666666666666667,
+        "ms_per_query": 0.08,
+        "misses": [
+          {
+            "id": "dev-02",
+            "q": "怎麼從阻抗曲線量測 T/S 參數？",
+            "rank": 2,
+            "top1": "04_acoustic_measurement / 阻抗曲線"
+          }
+        ]
+      },
+      "test": {
+        "n": 20,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "section@1": 1.0,
+        "section@3": 1.0,
+        "ms_per_query": 0.06,
+        "misses": []
+      },
+      "hard": {
+        "n": 30,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "section@1": 0.7727272727272727,
+        "section@3": 0.9090909090909091,
+        "ms_per_query": 0.05,
+        "misses": []
+      }
+    },
+    {
+      "id": "C1",
+      "name": "B + 同義詞 v1（權重 0.6）",
+      "chunking": "heading",
+      "mode": "bm25",
+      "synonyms": true,
+      "lexicon": "v1",
+      "n_chunks": 63,
+      "dev": {
+        "n": 30,
+        "hit@1": 0.9666666666666667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9833333333333333,
+        "section@1": 0.8,
+        "section@3": 0.9333333333333333,
+        "ms_per_query": 0.27,
+        "misses": [
+          {
+            "id": "dev-02",
+            "q": "怎麼從阻抗曲線量測 T/S 參數？",
+            "rank": 2,
+            "top1": "04_acoustic_measurement / 阻抗曲線"
+          }
+        ]
+      },
+      "test": {
+        "n": 20,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "section@1": 0.9411764705882353,
+        "section@3": 1.0,
+        "ms_per_query": 0.27,
+        "misses": []
+      },
+      "hard": {
+        "n": 30,
+        "hit@1": 0.9333333333333333,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9611111111111111,
+        "section@1": 0.8181818181818182,
+        "section@3": 0.9545454545454546,
+        "ms_per_query": 0.28,
+        "misses": [
+          {
+            "id": "hard-11",
+            "q": "取樣頻率要多高才不會失真",
+            "rank": 3,
+            "top1": "04_acoustic_measurement / 總諧波失真（THD）"
+          },
+          {
+            "id": "hard-19",
+            "q": "防塵網被膠堵住頻響會變怎樣",
+            "rank": 2,
+            "top1": "04_acoustic_measurement / 頻率響應（Frequency Response, FR）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "name": "B + 同義詞 v2（權重 0.4、移除泛用詞）",
+      "chunking": "heading",
+      "mode": "bm25",
+      "synonyms": true,
+      "n_chunks": 63,
+      "dev": {
+        "n": 30,
+        "hit@1": 0.9666666666666667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9833333333333333,
+        "section@1": 0.8333333333333334,
+        "section@3": 0.9333333333333333,
+        "ms_per_query": 0.28,
+        "misses": [
+          {
+            "id": "dev-02",
+            "q": "怎麼從阻抗曲線量測 T/S 參數？",
+            "rank": 2,
+            "top1": "04_acoustic_measurement / 阻抗曲線"
+          }
+        ]
+      },
+      "test": {
+        "n": 20,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "section@1": 0.9411764705882353,
+        "section@3": 1.0,
+        "ms_per_query": 0.27,
+        "misses": []
+      },
+      "hard": {
+        "n": 30,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "section@1": 0.8636363636363636,
+        "section@3": 1.0,
+        "ms_per_query": 0.26,
+        "misses": []
+      }
+    },
+    {
+      "id": "D",
+      "name": "LSA 密集檢索（TF-IDF+SVD）",
+      "chunking": "heading",
+      "mode": "dense",
+      "synonyms": true,
+      "n_chunks": 63,
+      "dev": {
+        "n": 30,
+        "hit@1": 0.9666666666666667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9833333333333333,
+        "section@1": 0.8333333333333334,
+        "section@3": 0.9333333333333333,
+        "ms_per_query": 0.5,
+        "misses": [
+          {
+            "id": "dev-02",
+            "q": "怎麼從阻抗曲線量測 T/S 參數？",
+            "rank": 2,
+            "top1": "04_acoustic_measurement / 阻抗曲線"
+          }
+        ]
+      },
+      "test": {
+        "n": 20,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "section@1": 0.9411764705882353,
+        "section@3": 1.0,
+        "ms_per_query": 0.48,
+        "misses": []
+      },
+      "hard": {
+        "n": 30,
+        "hit@1": 0.9666666666666667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9833333333333333,
+        "section@1": 0.8636363636363636,
+        "section@3": 1.0,
+        "ms_per_query": 0.45,
+        "misses": [
+          {
+            "id": "hard-19",
+            "q": "防塵網被膠堵住頻響會變怎樣",
+            "rank": 2,
+            "top1": "03_helmholtz_vents / 參數敏感度與公差"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "name": "Hybrid：C2 + D（RRF 融合）",
+      "chunking": "heading",
+      "mode": "hybrid",
+      "synonyms": true,
+      "n_chunks": 63,
+      "dev": {
+        "n": 30,
+        "hit@1": 0.9666666666666667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9833333333333333,
+        "section@1": 0.8333333333333334,
+        "section@3": 0.9333333333333333,
+        "ms_per_query": 0.5,
+        "misses": [
+          {
+            "id": "dev-02",
+            "q": "怎麼從阻抗曲線量測 T/S 參數？",
+            "rank": 2,
+            "top1": "04_acoustic_measurement / 阻抗曲線"
+          }
+        ]
+      },
+      "test": {
+        "n": 20,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "section@1": 0.9411764705882353,
+        "section@3": 1.0,
+        "ms_per_query": 0.5,
+        "misses": []
+      },
+      "hard": {
+        "n": 30,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "section@1": 0.8636363636363636,
+        "section@3": 1.0,
+        "ms_per_query": 0.5,
+        "misses": []
+      }
+    }
+  ],
+  "routing": {
+    "n": 30,
+    "tool_accuracy": 1.0,
+    "exact_args_accuracy": 1.0,
+    "failures": []
+  }
+}

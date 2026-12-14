@@ -1,0 +1,80 @@
+{"id": "dev-01", "split": "dev", "q": "Qts 和 Qes、Qms 的關係是什麼？", "docs": ["01_closed_box"], "section": "Thiele–Small 參數是什麼"}
+{"id": "dev-02", "split": "dev", "q": "怎麼從阻抗曲線量測 T/S 參數？", "docs": ["01_closed_box"], "section": "T/S 參數如何量測"}
+{"id": "dev-03", "split": "dev", "q": "密閉箱的 Qtc 要選多少比較好？", "docs": ["01_closed_box"], "section": "Qtc 的選擇"}
+{"id": "dev-04", "split": "dev", "q": "sealed box 的 f3 公式", "docs": ["01_closed_box"], "section": "密閉箱設計公式"}
+{"id": "dev-05", "split": "dev", "q": "EBP 是什麼？怎麼用來判斷箱體類型", "docs": ["01_closed_box"], "section": "EBP"}
+{"id": "dev-06", "split": "dev", "q": "喇叭箱裡面填棉會讓箱子等效變大嗎？", "docs": ["01_closed_box"], "section": "吸音材料"}
+{"id": "dev-07", "split": "dev", "q": "倒相箱為什麼低頻可以比較深？", "docs": ["02_vented_box"], "section": "工作原理"}
+{"id": "dev-08", "split": "dev", "q": "B4 對齊需要什麼樣的 Qts？", "docs": ["02_vented_box"], "section": "常見對齊"}
+{"id": "dev-09", "split": "dev", "q": "導管風速太高會怎樣？", "docs": ["02_vented_box"], "section": "氣流噪音"}
+{"id": "dev-10", "split": "dev", "q": "被動輻射器跟導管有什麼不同？", "docs": ["02_vented_box"], "section": "與密閉箱的取捨"}
+{"id": "dev-11", "split": "dev", "q": "低音反射箱的 QL 代表什麼", "docs": ["02_vented_box"], "section": "Small 低音反射箱模型"}
+{"id": "dev-12", "split": "dev", "q": "亥姆霍茲共振頻率的公式", "docs": ["03_helmholtz_vents"], "section": "亥姆霍茲共振器"}
+{"id": "dev-13", "split": "dev", "q": "端點修正 0.85r 跟 0.61r 差在哪", "docs": ["03_helmholtz_vents"], "section": "亥姆霍茲共振器"}
+{"id": "dev-14", "split": "dev", "q": "耳機後腔洩壓孔的作用", "docs": ["03_helmholtz_vents", "08_tws_earbud_design"], "section": "洩壓"}
+{"id": "dev-15", "split": "dev", "q": "孔徑公差對共振頻率影響多大？", "docs": ["03_helmholtz_vents"], "section": "參數敏感度與公差"}
+{"id": "dev-16", "split": "dev", "q": "聲質量和聲順性怎麼類比成電路？", "docs": ["03_helmholtz_vents"], "section": "聲學集總參數"}
+{"id": "dev-17", "split": "dev", "q": "711 耦合腔是什麼標準？", "docs": ["04_acoustic_measurement"], "section": "耳機量測治具"}
+{"id": "dev-18", "split": "dev", "q": "log sweep 跟 stepped sine 的差別", "docs": ["04_acoustic_measurement"], "section": "頻率響應"}
+{"id": "dev-19", "split": "dev", "q": "THD 1% 等於幾 dB？", "docs": ["04_acoustic_measurement"], "section": "總諧波失真"}
+{"id": "dev-20", "split": "dev", "q": "耳機靈敏度 dB/mW 怎麼換算成 dB/V？", "docs": ["04_acoustic_measurement"], "section": "靈敏度"}
+{"id": "dev-21", "split": "dev", "q": "產線 limit mask 要怎麼訂？", "docs": ["05_production_test"], "section": "Limit Mask"}
+{"id": "dev-22", "split": "dev", "q": "Cpk 怎麼算？多少才算合格？", "docs": ["05_production_test"], "section": "製程能力"}
+{"id": "dev-23", "split": "dev", "q": "量產頻響低頻不足可能是什麼原因？", "docs": ["05_production_test"], "section": "失效方向"}
+{"id": "dev-24", "split": "dev", "q": "golden sample 的用途", "docs": ["05_production_test"], "section": "Golden Sample"}
+{"id": "dev-25", "split": "dev", "q": "無線充電最大效率公式", "docs": ["06_wireless_charging"], "section": "效率的關鍵"}
+{"id": "dev-26", "split": "dev", "q": "Qi2 的操作頻率是多少？", "docs": ["06_wireless_charging"], "section": "Qi 標準"}
+{"id": "dev-27", "split": "dev", "q": "串聯補償電容怎麼算", "docs": ["06_wireless_charging"], "section": "共振補償電容"}
+{"id": "dev-28", "split": "dev", "q": "耳機充電盒的無線充電有什麼困難？", "docs": ["06_wireless_charging"], "section": "小型裝置"}
+{"id": "dev-29", "split": "dev", "q": "Hann 窗跟 flat-top 窗怎麼選？", "docs": ["07_sensor_signal_analysis"], "section": "視窗函數"}
+{"id": "dev-30", "split": "dev", "q": "取樣率不夠會發生什麼事？", "docs": ["07_sensor_signal_analysis"], "section": "混疊"}
+{"id": "test-01", "split": "test", "q": "crest factor 可以拿來判斷什麼？", "docs": ["07_sensor_signal_analysis"], "section": "時域指標"}
+{"id": "test-02", "split": "test", "q": "振動頻譜怎麼看出鬆動或失衡？", "docs": ["07_sensor_signal_analysis"], "section": "振動與加速度計"}
+{"id": "test-03", "split": "test", "q": "為什麼入耳式耳機的目標曲線在 3kHz 有一個峰？", "docs": ["08_tws_earbud_design"], "section": "目標曲線"}
+{"id": "test-04", "split": "test", "q": "feedforward 和 feedback ANC 的差異", "docs": ["08_tws_earbud_design"], "section": "主動降噪"}
+{"id": "test-05", "split": "test", "q": "動圈跟 BA 單體各有什麼優點？", "docs": ["08_tws_earbud_design"], "section": "單體類型"}
+{"id": "test-06", "split": "test", "q": "前腔洩壓孔開大一點會有什麼影響？", "docs": ["08_tws_earbud_design", "03_helmholtz_vents"], "section": "洩壓"}
+{"id": "test-07", "split": "test", "q": "鈑金折彎內半徑最小要多少？", "docs": ["09_metal_dfm"], "section": "鈑金沖壓"}
+{"id": "test-08", "split": "test", "q": "沖壓件的孔離折彎線太近會怎樣？", "docs": ["09_metal_dfm"], "section": "鈑金沖壓"}
+{"id": "test-09", "split": "test", "q": "陽極處理的色差怎麼管控", "docs": ["09_metal_dfm"], "section": "表面處理"}
+{"id": "test-10", "split": "test", "q": "CNC 內角為什麼不能做尖角？", "docs": ["09_metal_dfm"], "section": "CNC"}
+{"id": "test-11", "split": "test", "q": "這個系統的 RAG 是怎麼做檢索的？", "docs": ["10_system_architecture"], "section": "RAG 檢索流程"}
+{"id": "test-12", "split": "test", "q": "為什麼計算要交給 function calling 而不是讓 LLM 算？", "docs": ["10_system_architecture"], "section": "工具呼叫"}
+{"id": "test-13", "split": "test", "q": "機密資料可以用地端模型嗎？", "docs": ["10_system_architecture"], "section": "安全與資料治理"}
+{"id": "test-14", "split": "test", "q": "沒有 API key 還能用嗎？", "docs": ["10_system_architecture"], "section": "LLM 整合方式"}
+{"id": "test-15", "split": "test", "q": "sealed box 的 Qtc 跟 Qts 有什麼關係？", "docs": ["01_closed_box"], "section": "密閉箱設計公式"}
+{"id": "test-16", "split": "test", "q": "port 太長放不進箱子怎麼辦？", "docs": ["02_vented_box"], "section": ""}
+{"id": "test-17", "split": "test", "q": "耳機漏氣為什麼會影響低頻和降噪？", "docs": ["03_helmholtz_vents", "08_tws_earbud_design"], "section": ""}
+{"id": "test-18", "split": "test", "q": "異音 rub and buzz 怎麼偵測？", "docs": ["04_acoustic_measurement", "05_production_test"], "section": ""}
+{"id": "test-19", "split": "test", "q": "線圈 Q 值怎麼提高？", "docs": ["06_wireless_charging"], "section": "效率的關鍵"}
+{"id": "test-20", "split": "test", "q": "加窗後幅值為什麼要校正？", "docs": ["07_sensor_signal_analysis"], "section": "視窗函數"}
+{"id": "hard-01", "split": "hard", "q": "speaker box stuffing increases effective volume?", "docs": ["01_closed_box"], "section": "吸音材料"}
+{"id": "hard-02", "split": "hard", "q": "how do I choose Qtc for the flattest bass response", "docs": ["01_closed_box"], "section": "Qtc 的選擇"}
+{"id": "hard-03", "split": "hard", "q": "why does my bass reflex speaker make chuffing noise at high volume", "docs": ["02_vented_box"], "section": "氣流噪音"}
+{"id": "hard-04", "split": "hard", "q": "耳道塞住之後 3k 那個峰跑去哪了", "docs": ["08_tws_earbud_design"], "section": "目標曲線"}
+{"id": "hard-05", "split": "hard", "q": "喇叭的懸吊越軟代表哪個參數越大", "docs": ["01_closed_box"], "section": "Thiele–Small 參數是什麼"}
+{"id": "hard-06", "split": "hard", "q": "做產線測試時要先在哪個頻率把曲線對齊", "docs": ["05_production_test"], "section": "Limit Mask"}
+{"id": "hard-07", "split": "hard", "q": "量測系統本身的誤差多大算可以接受", "docs": ["05_production_test"], "section": "Golden Sample"}
+{"id": "hard-08", "split": "hard", "q": "手機無線充電為什麼對位很重要", "docs": ["06_wireless_charging"], "section": ""}
+{"id": "hard-09", "split": "hard", "q": "Litz wire 有什麼用", "docs": ["06_wireless_charging"], "section": "效率的關鍵"}
+{"id": "hard-10", "split": "hard", "q": "MagSafe 磁吸充電的頻率是多少", "docs": ["06_wireless_charging"], "section": "Qi 標準"}
+{"id": "hard-11", "split": "hard", "q": "取樣頻率要多高才不會失真", "docs": ["07_sensor_signal_analysis"], "section": "混疊"}
+{"id": "hard-12", "split": "hard", "q": "要分辨 1 Hz 的差異 FFT 要取多長的資料", "docs": ["07_sensor_signal_analysis"], "section": "視窗函數"}
+{"id": "hard-13", "split": "hard", "q": "撞擊或敲擊訊號用什麼指標抓比較好", "docs": ["07_sensor_signal_analysis"], "section": "時域指標"}
+{"id": "hard-14", "split": "hard", "q": "BA 跟動圈混在一起的設計叫什麼", "docs": ["08_tws_earbud_design"], "section": "單體類型"}
+{"id": "hard-15", "split": "hard", "q": "耳機戴不緊的時候降噪為什麼變差", "docs": ["08_tws_earbud_design", "03_helmholtz_vents"], "section": ""}
+{"id": "hard-16", "split": "hard", "q": "金屬外殼會不會影響無線充電", "docs": ["06_wireless_charging", "09_metal_dfm"], "section": ""}
+{"id": "hard-17", "split": "hard", "q": "鈑金折邊做太短會怎樣", "docs": ["09_metal_dfm"], "section": "鈑金沖壓"}
+{"id": "hard-18", "split": "hard", "q": "壓鑄件出現縮孔要怎麼改設計", "docs": ["09_metal_dfm"], "section": "壓鑄"}
+{"id": "hard-19", "split": "hard", "q": "防塵網被膠堵住頻響會變怎樣", "docs": ["05_production_test", "09_metal_dfm"], "section": ""}
+{"id": "hard-20", "split": "hard", "q": "為什麼不要讓大型語言模型自己算數字", "docs": ["10_system_architecture"], "section": "工具呼叫"}
+{"id": "hard-21", "split": "hard", "q": "上傳的文件裡如果藏了惡意指令會被騙嗎", "docs": ["10_system_architecture"], "section": "安全與資料治理"}
+{"id": "hard-22", "split": "hard", "q": "向量資料庫目前用哪一種", "docs": ["10_system_architecture"], "section": ""}
+{"id": "hard-23", "split": "hard", "q": "the port is too long to fit inside the cabinet", "docs": ["02_vented_box"], "section": ""}
+{"id": "hard-24", "split": "hard", "q": "what does Vas mean", "docs": ["01_closed_box"], "section": "Thiele–Small 參數是什麼"}
+{"id": "hard-25", "split": "hard", "q": "THD+N 跟 THD 差在哪", "docs": ["04_acoustic_measurement"], "section": "總諧波失真"}
+{"id": "hard-26", "split": "hard", "q": "subsonic filter 什麼時候需要加", "docs": ["02_vented_box"], "section": ""}
+{"id": "hard-27", "split": "hard", "q": "被動盆是什麼東西", "docs": ["02_vented_box"], "section": "與密閉箱的取捨"}
+{"id": "hard-28", "split": "hard", "q": "acoustic mesh 怎麼影響耳機頻響", "docs": ["03_helmholtz_vents", "08_tws_earbud_design", "09_metal_dfm"], "section": ""}
+{"id": "hard-29", "split": "hard", "q": "ear simulator 是哪一個 IEC 標準", "docs": ["04_acoustic_measurement"], "section": "耳機量測治具"}
+{"id": "hard-30", "split": "hard", "q": "hybrid ANC 是什麼", "docs": ["08_tws_earbud_design"], "section": "主動降噪"}

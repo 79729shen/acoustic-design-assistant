@@ -1,0 +1,30 @@
+{"id": "route-01", "q": "Fs=40Hz, Qts=0.35, Vas=30L 的單體放進 15L 密閉箱，Qtc 和 f3 是多少？", "tool": "closed_box_response", "params": {"fs_hz": 40, "qts": 0.35, "vas_l": 30, "vb_l": 15}, "missing": []}
+{"id": "route-02", "q": "單體 fs 50 Hz qts 0.42 vas 12 L，箱體 8 公升密閉箱的響應", "tool": "closed_box_response", "params": {"fs_hz": 50, "qts": 0.42, "vas_l": 12, "vb_l": 8}, "missing": []}
+{"id": "route-03", "q": "sealed box: Fs 35 Hz, Qts 0.38, Vas 45 L, Vb 20 L", "tool": "closed_box_response", "params": {"fs_hz": 35, "qts": 0.38, "vas_l": 45, "vb_l": 20}, "missing": []}
+{"id": "route-04", "q": "Qts=0.45 Fs=32Hz Vas=50L Vb=25L 密閉", "tool": "closed_box_response", "params": {"fs_hz": 32, "qts": 0.45, "vas_l": 50, "vb_l": 25}, "missing": []}
+{"id": "route-05", "q": "Fs 40 Hz、Qts 0.35 的單體放 15 L 密閉箱 f3 多少？", "tool": "closed_box_response", "params": {"fs_hz": 40, "qts": 0.35, "vb_l": 15}, "missing": ["vas_l"]}
+{"id": "route-06", "q": "Fs=30, Qts=0.38, Vas=60L, Vb=40L, fb=32Hz 的倒相箱 f3 多少", "tool": "vented_box_response", "params": {"fs_hz": 30, "qts": 0.38, "vas_l": 60, "vb_l": 40, "fb_hz": 32}, "missing": []}
+{"id": "route-07", "q": "低音反射箱 Fs 45Hz Qts 0.33 Vas 25 L 箱體 18 L 調諧頻率 42 Hz，導管直徑 50 mm 要多長", "tool": "vented_box_response", "params": {"fs_hz": 45, "qts": 0.33, "vas_l": 25, "vb_l": 18, "fb_hz": 42, "port_diameter_mm": 50}, "missing": []}
+{"id": "route-08", "q": "bass reflex fs=28 qts=0.4 vas=80l vb=60l fb=30", "tool": "vented_box_response", "params": {"fs_hz": 28, "qts": 0.4, "vas_l": 80, "vb_l": 60, "fb_hz": 30}, "missing": []}
+{"id": "route-09", "q": "倒相 fb 38 Hz，Fs 40Hz Qts 0.3 Vas 20L Vb 15L", "tool": "vented_box_response", "params": {"fs_hz": 40, "qts": 0.3, "vas_l": 20, "vb_l": 15, "fb_hz": 38}, "missing": []}
+{"id": "route-10", "q": "耳機前腔 0.2 cc、導管直徑 2 mm、長度 5 mm 的亥姆霍茲共振頻率？", "tool": "helmholtz_resonance", "params": {"volume_cc": 0.2, "neck_diameter_mm": 2, "neck_length_mm": 5}, "missing": []}
+{"id": "route-11", "q": "腔體體積 1.5 cc，洩壓孔直徑 0.8 mm，孔長 1 mm，共振在哪？", "tool": "helmholtz_resonance", "params": {"volume_cc": 1.5, "neck_diameter_mm": 0.8, "neck_length_mm": 1}, "missing": []}
+{"id": "route-12", "q": "Helmholtz resonator volume 500 cc diameter 30 mm length 60 mm", "tool": "helmholtz_resonance", "params": {"volume_cc": 500, "neck_diameter_mm": 30, "neck_length_mm": 60}, "missing": []}
+{"id": "route-13", "q": "前腔 0.3 cc, nozzle d=1.5 mm, L=4 mm", "tool": "helmholtz_resonance", "params": {"volume_cc": 0.3, "neck_diameter_mm": 1.5, "neck_length_mm": 4}, "missing": []}
+{"id": "route-14", "q": "無線充電 L1=24uH L2=12uH k=0.3 f=140kHz Q1=80 Q2=50 最大效率多少", "tool": "wireless_power_link", "params": {"l1_uh": 24, "l2_uh": 12, "k": 0.3, "f_khz": 140, "q1": 80, "q2": 50}, "missing": []}
+{"id": "route-15", "q": "線圈 L1 10 µH、L2 6 µH，耦合係數 0.15，頻率 360 kHz，Q1=60，Q2=30，負載 20 Ω", "tool": "wireless_power_link", "params": {"l1_uh": 10, "l2_uh": 6, "k": 0.15, "f_khz": 360, "q1": 60, "q2": 30, "rl_ohm": 20}, "missing": []}
+{"id": "route-16", "q": "WPT link: L1=8uH, L2=8uH, k=0.2, f=200kHz, Q1=100, Q2=100, 要 85% 效率需要多少 k", "tool": "wireless_power_link", "params": {"l1_uh": 8, "l2_uh": 8, "k": 0.2, "f_khz": 200, "q1": 100, "q2": 100, "target_efficiency": 0.85}, "missing": []}
+{"id": "route-17", "q": "L1=20uH, L2=15uH, k=0.35, 操作頻率 128 kHz, R1=100mΩ, R2=0.12Ω 的無線充電效率", "tool": "wireless_power_link", "params": {"l1_uh": 20, "l2_uh": 15, "k": 0.35, "f_khz": 128, "r1_ohm": 0.1, "r2_ohm": 0.12}, "missing": []}
+{"id": "route-18", "q": "密閉箱的 Qtc 要選多少比較好？", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-19", "q": "倒相箱導管風速太高會怎樣？", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-20", "q": "亥姆霍茲共振的端點修正是什麼？", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-21", "q": "無線充電效率跟什麼有關？", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-22", "q": "k=0.25 的無線充電效率多少", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-23", "q": "Cpk 怎麼算？", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-24", "q": "THD 是什麼？", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-25", "q": "為什麼 IEM 目標曲線在 3 kHz 有峰？", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-26", "q": "鈑金折彎內半徑最小要多少？", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-27", "q": "Qi2 頻率是多少", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-28", "q": "RAG 的 chunk 怎麼切？", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-29", "q": "地端模型 Ollama 可以用嗎", "tool": "rag", "params": {}, "missing": []}
+{"id": "route-30", "q": "量產頻響低頻不足的原因", "tool": "rag", "params": {}, "missing": []}

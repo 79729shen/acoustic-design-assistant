@@ -1,0 +1,836 @@
+{
+  "_comment": "Single source of truth shared by the Python backend and the browser engine (web/engine.js): tokenizer stopwords, domain synonyms for query expansion, and the offline intent router (regex patterns + unit conversion).",
+  "stopwords": [
+    "什麼",
+    "怎麼",
+    "如何",
+    "為什",
+    "麼是",
+    "是什",
+    "請問",
+    "一下",
+    "可以",
+    "我們",
+    "這個",
+    "那個",
+    "哪些",
+    "的是",
+    "嗎",
+    "呢",
+    "吧"
+  ],
+  "synonym_weight": 0.4,
+  "synonyms": [
+    [
+      "低音反射",
+      "倒相",
+      "bass reflex",
+      "bass-reflex",
+      "vented box",
+      "reflex"
+    ],
+    [
+      "密閉箱",
+      "密閉式",
+      "sealed box",
+      "closed box",
+      "氣墊式",
+      "acoustic suspension"
+    ],
+    [
+      "亥姆霍茲",
+      "helmholtz"
+    ],
+    [
+      "頻率響應",
+      "頻響",
+      "frequency response"
+    ],
+    [
+      "總諧波失真",
+      "諧波失真",
+      "thd"
+    ],
+    [
+      "無線充電",
+      "wpt",
+      "wireless power",
+      "wireless charging",
+      "感應充電",
+      "qi"
+    ],
+    [
+      "耦合係數",
+      "coupling coefficient",
+      "coupling"
+    ],
+    [
+      "品質因數",
+      "quality factor",
+      "q值"
+    ],
+    [
+      "洩壓孔",
+      "泄壓孔",
+      "通氣孔",
+      "調音孔",
+      "vent",
+      "vents",
+      "pressure relief"
+    ],
+    [
+      "主動降噪",
+      "降噪",
+      "anc",
+      "noise cancelling",
+      "noise cancellation"
+    ],
+    [
+      "良率",
+      "yield"
+    ],
+    [
+      "製程能力",
+      "cpk"
+    ],
+    [
+      "沖壓",
+      "鈑金",
+      "stamping",
+      "sheet metal"
+    ],
+    [
+      "壓鑄",
+      "die casting"
+    ],
+    [
+      "陽極處理",
+      "anodizing",
+      "anodize"
+    ],
+    [
+      "可製造性設計",
+      "可製造性",
+      "dfm"
+    ],
+    [
+      "真無線",
+      "tws",
+      "true wireless"
+    ],
+    [
+      "阻尼網",
+      "聲阻網",
+      "acoustic mesh",
+      "mesh"
+    ],
+    [
+      "靈敏度",
+      "sensitivity"
+    ],
+    [
+      "異音",
+      "rub and buzz",
+      "rub & buzz"
+    ],
+    [
+      "加速度計",
+      "加速規",
+      "accelerometer",
+      "imu"
+    ],
+    [
+      "頻譜",
+      "spectrum",
+      "fft",
+      "傅立葉"
+    ],
+    [
+      "混疊",
+      "疊頻",
+      "aliasing"
+    ],
+    [
+      "視窗函數",
+      "窗函數",
+      "window function",
+      "hann",
+      "漢寧窗",
+      "flat-top"
+    ],
+    [
+      "檢索增強生成",
+      "rag",
+      "retrieval augmented generation",
+      "retrieval-augmented"
+    ],
+    [
+      "工具呼叫",
+      "函式呼叫",
+      "function calling",
+      "tool use",
+      "tool calling"
+    ],
+    [
+      "嵌入",
+      "向量化",
+      "embedding",
+      "embeddings"
+    ],
+    [
+      "提示注入",
+      "prompt injection"
+    ],
+    [
+      "地端模型",
+      "地端",
+      "on-prem",
+      "on-premise",
+      "local llm",
+      "ollama",
+      "vllm"
+    ],
+    [
+      "共振頻率",
+      "諧振頻率",
+      "resonance frequency",
+      "resonant frequency"
+    ],
+    [
+      "耳模擬器",
+      "耦合腔",
+      "ear simulator",
+      "coupler",
+      "711"
+    ],
+    [
+      "限制線",
+      "上下限",
+      "limit mask",
+      "limit line"
+    ],
+    [
+      "golden sample",
+      "黃金樣品",
+      "標準樣品",
+      "golden unit"
+    ],
+    [
+      "串流",
+      "streaming"
+    ],
+    [
+      "結構化輸出",
+      "structured output",
+      "json schema"
+    ],
+    [
+      "目標曲線",
+      "target curve",
+      "harman"
+    ],
+    [
+      "動圈",
+      "dynamic driver"
+    ],
+    [
+      "平衡電樞",
+      "balanced armature",
+      "ba"
+    ],
+    [
+      "被動輻射器",
+      "被動盆",
+      "passive radiator"
+    ],
+    [
+      "吸音棉",
+      "吸音材料",
+      "填棉",
+      "填充物",
+      "stuffing"
+    ],
+    [
+      "阻抗",
+      "impedance"
+    ],
+    [
+      "箱體",
+      "音箱",
+      "箱子",
+      "enclosure",
+      "cabinet"
+    ],
+    [
+      "單體",
+      "喇叭單體",
+      "driver"
+    ],
+    [
+      "效率",
+      "efficiency"
+    ],
+    [
+      "補償電容",
+      "共振電容",
+      "compensation capacitor"
+    ],
+    [
+      "異物偵測",
+      "fod",
+      "foreign object detection"
+    ],
+    [
+      "導管",
+      "port",
+      "nozzle"
+    ],
+    [
+      "沒有 api",
+      "api key",
+      "api 金鑰",
+      "離線模式"
+    ],
+    [
+      "峰值因數",
+      "crest factor"
+    ],
+    [
+      "漏氣",
+      "洩漏",
+      "leak"
+    ]
+  ],
+  "router": {
+    "number": "([0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)",
+    "params": {
+      "fs_hz": {
+        "patterns": [
+          "(?<![a-z])(?:fs|f_s)\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM",
+          "(?:自由空氣共振頻率|共振頻率)\\s*(?:為|是|約)?\\s*[=:：]?\\s*NUM\\s*(hz)"
+        ],
+        "units": {
+          "": 1,
+          "hz": 1
+        }
+      },
+      "qts": {
+        "patterns": [
+          "(?<![a-z])qts\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM"
+        ],
+        "units": {
+          "": 1
+        }
+      },
+      "qes": {
+        "patterns": [
+          "(?<![a-z])qes\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM"
+        ],
+        "units": {
+          "": 1
+        }
+      },
+      "ql": {
+        "patterns": [
+          "(?<![a-z])ql\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM"
+        ],
+        "units": {
+          "": 1
+        }
+      },
+      "vas_l": {
+        "patterns": [
+          "(?<![a-z])vas\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM\\s*(l|公升|升|ml|cc)?"
+        ],
+        "units": {
+          "": 1,
+          "l": 1,
+          "公升": 1,
+          "升": 1,
+          "ml": 0.001,
+          "cc": 0.001
+        }
+      },
+      "vb_l": {
+        "patterns": [
+          "(?:(?<![a-z])vb|箱體淨容積|箱體容積|淨容積|箱容積|箱體|箱子)\\s*(?:為|是|約|大約)?\\s*[=:：]?\\s*NUM\\s*(l|公升|升|ml|cc)?",
+          "NUM\\s*(l|公升|升)\\s*(?:的)?\\s*(?:密閉|倒相|低音反射)?\\s*(?:箱|式箱)"
+        ],
+        "units": {
+          "": 1,
+          "l": 1,
+          "公升": 1,
+          "升": 1,
+          "ml": 0.001,
+          "cc": 0.001
+        }
+      },
+      "fb_hz": {
+        "patterns": [
+          "(?:(?<![a-z])fb|f_b|調諧頻率|調諧在|調音頻率|倒相頻率)\\s*(?:為|是|在|約)?\\s*[=:：]?\\s*NUM"
+        ],
+        "units": {
+          "": 1
+        }
+      },
+      "volume_cc": {
+        "patterns": [
+          "(?:前腔|後腔|腔體體積|腔體|體積|容積|volume|(?<![a-z0-9])v(?=\\s*[=:：]))\\s*(?:為|是|約|大約)?\\s*[=:：]?\\s*NUM\\s*(cc|ml|毫升|cm3|cm³|立方公分|mm3|mm³|l|公升)"
+        ],
+        "units": {
+          "cc": 1,
+          "ml": 1,
+          "毫升": 1,
+          "cm3": 1,
+          "cm³": 1,
+          "立方公分": 1,
+          "mm3": 0.001,
+          "mm³": 0.001,
+          "l": 1000,
+          "公升": 1000
+        }
+      },
+      "diameter_mm": {
+        "patterns": [
+          "(?:直徑|孔徑|管徑|內徑|diameter|(?<![a-z0-9])d(?=\\s*[=:：]))\\s*(?:為|是|約|大約)?\\s*[=:：]?\\s*NUM\\s*(mm|毫米|公釐|cm|公分)",
+          "半徑\\s*(?:為|是|約)?\\s*[=:：]?\\s*NUM\\s*(mm|毫米|公釐|cm|公分)"
+        ],
+        "units": {
+          "mm": 1,
+          "毫米": 1,
+          "公釐": 1,
+          "cm": 10,
+          "公分": 10
+        },
+        "pattern_factors": [
+          1,
+          2
+        ]
+      },
+      "length_mm": {
+        "patterns": [
+          "(?:長度|管長|孔長|頸長|長|length|(?<![a-z0-9])l(?=\\s*[=:：]))\\s*(?:為|是|約|大約)?\\s*[=:：]?\\s*NUM\\s*(mm|毫米|公釐|cm|公分)"
+        ],
+        "units": {
+          "mm": 1,
+          "毫米": 1,
+          "公釐": 1,
+          "cm": 10,
+          "公分": 10
+        }
+      },
+      "l1_uh": {
+        "patterns": [
+          "(?<![a-z])l1\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM\\s*(uh|μh|mh|nh)?"
+        ],
+        "units": {
+          "": 1,
+          "uh": 1,
+          "μh": 1,
+          "mh": 1000,
+          "nh": 0.001
+        }
+      },
+      "l2_uh": {
+        "patterns": [
+          "(?<![a-z])l2\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM\\s*(uh|μh|mh|nh)?"
+        ],
+        "units": {
+          "": 1,
+          "uh": 1,
+          "μh": 1,
+          "mh": 1000,
+          "nh": 0.001
+        }
+      },
+      "k": {
+        "patterns": [
+          "(?:耦合係數|coupling coefficient|coupling|(?<![a-z0-9])k(?=\\s*[=:：]))\\s*(?:為|是|約)?\\s*[=:：]?\\s*NUM"
+        ],
+        "units": {
+          "": 1
+        }
+      },
+      "f_khz": {
+        "patterns": [
+          "(?:操作頻率|工作頻率|頻率|(?<![a-z0-9])f(?=\\s*[=:：]))\\s*(?:為|是|約|在)?\\s*[=:：]?\\s*NUM\\s*(khz|mhz|hz)"
+        ],
+        "units": {
+          "khz": 1,
+          "mhz": 1000,
+          "hz": 0.001
+        }
+      },
+      "q1": {
+        "patterns": [
+          "(?<![a-z])q1\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM"
+        ],
+        "units": {
+          "": 1
+        }
+      },
+      "q2": {
+        "patterns": [
+          "(?<![a-z])q2\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM"
+        ],
+        "units": {
+          "": 1
+        }
+      },
+      "r1_ohm": {
+        "patterns": [
+          "(?<![a-z])r1\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM\\s*(mω|mohm|毫歐|ω|ohm|歐姆|歐)?"
+        ],
+        "units": {
+          "": 1,
+          "ω": 1,
+          "ohm": 1,
+          "歐姆": 1,
+          "歐": 1,
+          "mω": 0.001,
+          "mohm": 0.001,
+          "毫歐": 0.001
+        }
+      },
+      "r2_ohm": {
+        "patterns": [
+          "(?<![a-z])r2\\s*[=:：]?\\s*(?:為|是|約)?\\s*NUM\\s*(mω|mohm|毫歐|ω|ohm|歐姆|歐)?"
+        ],
+        "units": {
+          "": 1,
+          "ω": 1,
+          "ohm": 1,
+          "歐姆": 1,
+          "歐": 1,
+          "mω": 0.001,
+          "mohm": 0.001,
+          "毫歐": 0.001
+        }
+      },
+      "rl_ohm": {
+        "patterns": [
+          "(?:(?<![a-z])rl|負載電阻|負載)\\s*(?:為|是|約)?\\s*[=:：]?\\s*NUM\\s*(mω|ω|ohm|歐姆|歐)?"
+        ],
+        "units": {
+          "": 1,
+          "ω": 1,
+          "ohm": 1,
+          "歐姆": 1,
+          "歐": 1,
+          "mω": 0.001
+        }
+      },
+      "v_in_rms": {
+        "patterns": [
+          "(?:輸入電壓|(?<![a-z])vin|v_in)\\s*(?:為|是|約)?\\s*[=:：]?\\s*NUM\\s*(v)"
+        ],
+        "units": {
+          "v": 1
+        }
+      },
+      "target_efficiency": {
+        "patterns": [
+          "NUM\\s*(%)\\s*(?:的)?\\s*效率",
+          "效率\\s*(?:目標|要|達到|需|需要)?\\s*(?:為|是)?\\s*NUM\\s*(%)"
+        ],
+        "units": {
+          "%": 0.01
+        }
+      }
+    },
+    "keywords": {
+      "closed_box": [
+        "密閉箱",
+        "密閉式",
+        "密閉",
+        "sealed",
+        "closed box",
+        "氣墊式"
+      ],
+      "vented_box": [
+        "低音反射",
+        "倒相",
+        "bass reflex",
+        "bass-reflex",
+        "vented",
+        "reflex",
+        "調諧頻率"
+      ],
+      "helmholtz": [
+        "亥姆霍茲",
+        "helmholtz",
+        "前腔",
+        "後腔",
+        "腔體",
+        "洩壓孔",
+        "nozzle",
+        "共振腔"
+      ],
+      "wpt": [
+        "無線充電",
+        "wpt",
+        "wireless",
+        "線圈",
+        "耦合係數",
+        "coupling",
+        "qi"
+      ]
+    },
+    "tools": {
+      "closed_box_response": {
+        "intent": "closed_box",
+        "required": [
+          "fs_hz",
+          "qts",
+          "vas_l",
+          "vb_l"
+        ],
+        "optional": [
+          "qes"
+        ],
+        "map": {}
+      },
+      "vented_box_response": {
+        "intent": "vented_box",
+        "required": [
+          "fs_hz",
+          "qts",
+          "vas_l",
+          "vb_l",
+          "fb_hz"
+        ],
+        "optional": [
+          "ql",
+          "qes",
+          "diameter_mm"
+        ],
+        "map": {
+          "diameter_mm": "port_diameter_mm"
+        }
+      },
+      "helmholtz_resonance": {
+        "intent": "helmholtz",
+        "required": [
+          "volume_cc",
+          "diameter_mm",
+          "length_mm"
+        ],
+        "optional": [],
+        "map": {
+          "diameter_mm": "neck_diameter_mm",
+          "length_mm": "neck_length_mm"
+        }
+      },
+      "wireless_power_link": {
+        "intent": "wpt",
+        "required": [
+          "l1_uh",
+          "l2_uh",
+          "k",
+          "f_khz"
+        ],
+        "either": [
+          [
+            "q1",
+            "r1_ohm"
+          ],
+          [
+            "q2",
+            "r2_ohm"
+          ]
+        ],
+        "optional": [
+          "q1",
+          "q2",
+          "r1_ohm",
+          "r2_ohm",
+          "rl_ohm",
+          "v_in_rms",
+          "target_efficiency"
+        ],
+        "map": {}
+      }
+    },
+    "labels": {
+      "fs_hz": "Fs（Hz）",
+      "qts": "Qts",
+      "qes": "Qes",
+      "ql": "QL",
+      "vas_l": "Vas（L）",
+      "vb_l": "箱體容積 Vb（L）",
+      "fb_hz": "調諧頻率 fb（Hz）",
+      "volume_cc": "腔體體積（cc）",
+      "diameter_mm": "孔徑（mm）",
+      "length_mm": "頸部長度（mm）",
+      "l1_uh": "L1（µH）",
+      "l2_uh": "L2（µH）",
+      "k": "耦合係數 k",
+      "f_khz": "操作頻率（kHz）",
+      "q1": "Q1",
+      "q2": "Q2",
+      "r1_ohm": "R1（Ω）",
+      "r2_ohm": "R2（Ω）",
+      "rl_ohm": "負載 RL（Ω）",
+      "v_in_rms": "輸入電壓（Vrms）",
+      "target_efficiency": "目標效率"
+    },
+    "examples": {
+      "closed_box_response": "Fs=40Hz、Qts=0.35、Vas=30L，放進 15L 密閉箱",
+      "vented_box_response": "Fs=30Hz、Qts=0.38、Vas=60L、Vb=40L、fb=32Hz，導管直徑 75 mm",
+      "helmholtz_resonance": "前腔 0.2 cc、導管直徑 2 mm、長度 5 mm",
+      "wireless_power_link": "L1=24uH、L2=12uH、k=0.3、f=140kHz、Q1=80、Q2=50"
+    },
+    "result_fields": {
+      "closed_box_response": [
+        [
+          "fc_hz",
+          "系統共振頻率 fc",
+          "Hz"
+        ],
+        [
+          "qtc",
+          "系統 Q 值 Qtc",
+          ""
+        ],
+        [
+          "f3_hz",
+          "-3 dB 頻率 f3",
+          "Hz"
+        ],
+        [
+          "peak.gain_db",
+          "低頻峰值",
+          "dB"
+        ],
+        [
+          "peak.frequency_hz",
+          "峰值頻率",
+          "Hz"
+        ],
+        [
+          "ebp",
+          "EBP = Fs/Qes",
+          ""
+        ],
+        [
+          "vb_for_target_qtc_l",
+          "達到目標 Qtc 所需容積",
+          "L"
+        ]
+      ],
+      "vented_box_response": [
+        [
+          "f3_hz",
+          "-3 dB 頻率 f3",
+          "Hz"
+        ],
+        [
+          "h",
+          "調諧比 h = fb/Fs",
+          ""
+        ],
+        [
+          "max_passband_gain_db",
+          "通帶最大增益",
+          "dB"
+        ],
+        [
+          "closed_box_same_volume.f3_hz",
+          "同容積密閉箱 f3",
+          "Hz"
+        ],
+        [
+          "port.physical_length_mm",
+          "導管物理長度",
+          "mm"
+        ]
+      ],
+      "helmholtz_resonance": [
+        [
+          "resonance_hz",
+          "共振頻率",
+          "Hz"
+        ],
+        [
+          "effective_length_mm",
+          "等效頸長 Leff",
+          "mm"
+        ],
+        [
+          "end_correction_mm",
+          "端點修正",
+          "mm"
+        ],
+        [
+          "wavelength_mm",
+          "共振波長",
+          "mm"
+        ],
+        [
+          "required_neck_length_mm",
+          "達到目標頻率所需頸長",
+          "mm"
+        ]
+      ],
+      "wireless_power_link": [
+        [
+          "mutual_inductance_uh",
+          "互感 M",
+          "µH"
+        ],
+        [
+          "c1_nf",
+          "發射端補償電容 C1",
+          "nF"
+        ],
+        [
+          "c2_nf",
+          "接收端補償電容 C2",
+          "nF"
+        ],
+        [
+          "figure_of_merit_kQ",
+          "k·√(Q1Q2)",
+          ""
+        ],
+        [
+          "eta_max_pct",
+          "效率上限 η_max",
+          "%"
+        ],
+        [
+          "rl_opt_ohm",
+          "最佳負載 RL,opt",
+          "Ω"
+        ],
+        [
+          "eta_at_rl_pct",
+          "指定負載下效率",
+          "%"
+        ],
+        [
+          "p_out_w",
+          "輸出功率",
+          "W"
+        ],
+        [
+          "k_required_for_target",
+          "達到目標效率所需 k",
+          ""
+        ]
+      ]
+    },
+    "tool_names": {
+      "closed_box_response": "密閉箱響應",
+      "vented_box_response": "低音反射箱響應",
+      "helmholtz_resonance": "亥姆霍茲共振",
+      "wireless_power_link": "無線充電鏈路"
+    },
+    "priority": [
+      "closed_box_response",
+      "vented_box_response",
+      "helmholtz_resonance",
+      "wireless_power_link"
+    ]
+  }
+}

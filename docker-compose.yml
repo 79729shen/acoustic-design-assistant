@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data          # uploaded documents + embedding cache
+
+  # Optional on-prem LLM:  docker compose --profile local-llm up
+  # then set LLM_BASE_URL=http://ollama:11434/v1 and LLM_MODEL=qwen2.5:7b in .env
+  ollama:
+    image: ollama/ollama
+    profiles: ["local-llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:
